@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="6_tw47w"]
 [ext_resource type="PackedScene" uid="uid://ba87elvt383ev" path="res://scenes/Level_Parts/deathZone.tscn" id="7_b08xa"]
 [ext_resource type="PackedScene" uid="uid://c0u3jmdb5p5p" path="res://scenes/Level_Parts/exit_room.tscn" id="8_p6q73"]
+[ext_resource type="Texture2D" uid="uid://c4w6aaxqx34ka" path="res://2 Background/Background.png" id="9_qsggg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a4osa"]
 texture = ExtResource("6_tw47w")
@@ -357,10 +358,16 @@ position = Vector2(-576, 0)
 tile_set = SubResource("TileSet_3k4dd")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=39871279]
-position = Vector2(560, 280)
-zoom = Vector2(0.75, 0.75)
+position = Vector2(304, 256)
+zoom = Vector2(0.5, 0.5)
 
 [node name="WorldBoundary" parent="." unique_id=331952450 instance=ExtResource("7_b08xa")]
 
 [node name="exit_room" parent="." unique_id=1598401650 instance=ExtResource("8_p6q73")]
 position = Vector2(1208, 592)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1938272624]
+z_index = -1
+position = Vector2(232.00003, 128)
+scale = Vector2(4.7222223, 4.8796296)
+texture = ExtResource("9_qsggg")

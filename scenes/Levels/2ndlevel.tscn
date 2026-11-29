@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="9_mcghj"]
 [ext_resource type="PackedScene" path="res://scenes/Level_Parts/event_button.tscn" id="10_fy2yr"]
 [ext_resource type="PackedScene" uid="uid://ba87elvt383ev" path="res://scenes/Level_Parts/deathZone.tscn" id="11_2ht6y"]
+[ext_resource type="Texture2D" uid="uid://c4w6aaxqx34ka" path="res://2 Background/Background.png" id="12_04q66"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5o2ix"]
 texture = ExtResource("9_mcghj")
@@ -424,5 +425,11 @@ scale = Vector2(0.5083788, 0.3477658)
 
 [node name="WorldBoundary" parent="." unique_id=331952450 instance=ExtResource("11_2ht6y")]
 position = Vector2(0, 344)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=115988277]
+z_index = -1
+position = Vector2(648, -216)
+scale = Vector2(4.486111, 4.5)
+texture = ExtResource("12_04q66")
 
 [connection signal="pressed" from="EventButton" to="Door/AnimatableBody2D" method="_on_event_button_pressed"]

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c0u3jmdb5p5p" path="res://scenes/Level_Parts/exit_room.tscn" id="5_65d82"]
 [ext_resource type="PackedScene" uid="uid://ck8gifpjum7vx" path="res://scenes/player.tscn" id="6_ndv8h"]
 [ext_resource type="PackedScene" uid="uid://gn7bacwlgs0m" path="res://scenes/Level_Parts/spawn_room.tscn" id="7_6aels"]
+[ext_resource type="Texture2D" uid="uid://c4w6aaxqx34ka" path="res://2 Background/Background.png" id="8_nnxlr"]
 
 [node name="3Rdlevel" type="Node2D" unique_id=1631479309]
 
@@ -55,3 +56,9 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("7_6aels")]
 position = Vector2(568, -48)
+
+[node name="Background" type="Sprite2D" parent="SpawnRoom" unique_id=372342335]
+z_index = -1
+position = Vector2(-552, -256)
+scale = Vector2(4.486111, 4.5)
+texture = ExtResource("8_nnxlr")

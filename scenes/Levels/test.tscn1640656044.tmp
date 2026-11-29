@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d042167eewq1w"]
+
+[ext_resource type="PackedScene" uid="uid://ck8gifpjum7vx" path="res://scenes/player.tscn" id="1_oteci"]
+[ext_resource type="PackedScene" uid="uid://bloy6kupwrtok" path="res://scenes/Level_Parts/road2.tscn" id="2_1m5gc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1m5gc"]
+rough = true
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yf5fn"]
+
+[node name="Test" type="Node2D" unique_id=273522777]
+
+[node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("1_oteci")]
+position = Vector2(-32, -32)
+
+[node name="Road" parent="." unique_id=585420509 instance=ExtResource("2_1m5gc")]
+position = Vector2(120, -264)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=434760605]
+physics_material_override = SubResource("PhysicsMaterial_1m5gc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1784641950]
+position = Vector2(0, 16)
+shape = SubResource("WorldBoundaryShape2D_yf5fn")

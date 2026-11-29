@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ck8gifpjum7vx"]
 
-[ext_resource type="Script" uid="uid://g8ryfcmhvq5d" path="res://scripts/player.gd" id="1_y8w33"]
+[ext_resource type="Script" uid="uid://buv6aked6tfnc" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://epaufo2tbear" path="res://sprites/char(idle).png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://o16y6p7uee48" path="res://sprites/char(walk).png" id="3_qlg0r"]
 
@@ -121,7 +121,7 @@ height = 46.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=116594617]
 position = Vector2(23, -26)
-script = ExtResource("1_y8w33")
+script = ExtResource("1_qhqgy")
 
 [node name="Hareket" type="AnimatedSprite2D" parent="." unique_id=1785837275]
 position = Vector2(-25, -9.000001)

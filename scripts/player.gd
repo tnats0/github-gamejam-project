@@ -4,29 +4,31 @@ extends CharacterBody2D
 const SPEED = 130.0
 const JUMP_VELOCITY = -400.0
 
+var GRAVITY = 9.8
+
+const WALL_GRAVITY:float = 7.5
+
+const WALL_BACK_PUSH_FORCE:float = 100.0
+
+var wall_contact_coyote:float = 0.0
+const WALL_CONTACT_COYOTE_TIME:float = 0.5
+
+var wall_jump_lock:float = 0.0
+const WALL_JUMP_LOCK_TIME:float = 0.5
+
+var look_dir_x:int = 1
+
 @export var health = 100
 var doubleJumpReady = false
-var is_stuck: bool = false
-var fan_forces: Dictionary = {}
+
 
 @onready var hareket: AnimatedSprite2D = $Hareket
 @onready var cam: Camera2D = $Camera2D
 
-func stick() -> void:
-	is_stuck = true
-
-func enter_fan(fan: Node2D, force: Vector2) -> void:
-	fan_forces[fan.get_instance_id()] = force
-
-func exit_fan(fan: Node2D) -> void:
-	fan_forces.erase(fan.get_instance_id())
 
 func _ready():
-	
 	pass
 	
-
-
 func disableCamera():
 
 	if $Camera2D.enabled:
@@ -42,15 +44,20 @@ func disableCamera():
 
 func jump():
 	
-	if Input.is_action_just_pressed("ui_accept") and is_stuck:
-		is_stuck = false
-		velocity.y = JUMP_VELOCITY
-		doubleJumpReady = true
-	elif Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		doubleJumpReady = true
+	if is_on_floor() or wall_contact_coyote > 0.0:
 		
-	elif Input.is_action_just_pressed("ui_accept") and doubleJumpReady:
+		if Input.is_action_just_pressed("Jump"):
+			velocity.y = JUMP_VELOCITY
+			doubleJumpReady = true
+			
+			if wall_contact_coyote > 0.0:
+				
+				velocity.x = -look_dir_x * WALL_BACK_PUSH_FORCE
+				
+				wall_jump_lock = WALL_JUMP_LOCK_TIME
+				
+				
+	elif Input.is_action_just_pressed("Jump") and doubleJumpReady and not is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		doubleJumpReady = false
 
@@ -58,32 +65,40 @@ func jump():
 		doubleJumpReady = false
 
 func _physics_process(delta: float) -> void:
-	var fan_force := Vector2.ZERO
-	for fan_id in fan_forces:
-		fan_force += fan_forces[fan_id]
+	
+	if not is_on_floor() and velocity.y > 0 and is_on_wall() and velocity.x == 0:
 
-	# Add the gravity.
-	if not is_stuck and not is_on_floor():
-		velocity += get_gravity() * delta  
-	# Handle jump.
+		doubleJumpReady = true
+
+		look_dir_x = sign(velocity.x)
+
+		wall_contact_coyote = WALL_CONTACT_COYOTE_TIME
+
+		velocity.y = WALL_GRAVITY
+		
+	else:
+
+		wall_contact_coyote -= delta
+
+		velocity += get_gravity() * delta	
+		
 	jump()
-	if is_stuck:
-		velocity = Vector2.ZERO
-		hareket.play("Idle")
-		return
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	
 	var direction := Input.get_axis("Left", "Right")
+	
 	if direction != 0:
 		velocity.x = direction * SPEED
 		hareket.flip_h = direction < 0
 		hareket.play("Walk")
+
 	else:
-		if fan_forces.is_empty():
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+		velocity.x = move_toward(velocity.x, 0.0, SPEED)
 		hareket.play("Idle")
-	if not fan_forces.is_empty():
-		velocity += fan_force * delta
+
 	move_and_slide()
+
+
 
 func _input(event: InputEvent) -> void:
 	

@@ -624,6 +624,52 @@ size = Vector2(20.593704, 133.85318)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6fdl"]
 size = Vector2(20.508896, 83.65825)
 
+[sub_resource type="GDScript" id="GDScript_tmb7y"]
+script/source = "extends \"res://scripts/level_manager.gd\"
+
+
+func _on_body_entered(_body: Node2D) -> void:
+	var current_scene := get_tree().current_scene
+	if current_scene == null:
+		push_error(\"Cannot advance levels because there is no current scene.\")
+		return
+
+	var current_level_path := _find_level_path(current_scene)
+	if current_level_path.is_empty():
+		push_error(\"Could not find the current level in the levels list.\")
+		return
+
+	var current_level_index := levels.find(current_level_path)
+	if current_level_index < 0:
+		push_error(\"Current level is not in the levels list: %s\" % current_level_path)
+		return
+
+	var next_level_index := current_level_index + 1
+	if next_level_index >= levels.size():
+		push_warning(\"There is no level after %s.\" % current_level_path)
+		return
+
+	var next_level_path := levels[next_level_index]
+	var error := get_tree().change_scene_to_file(next_level_path)
+	if error != OK:
+		push_error(\"Could not load next level '%s' (error %d).\" % [next_level_path, error])
+
+
+func _find_level_path(node: Node) -> String:
+	if levels.has(node.scene_file_path):
+		return node.scene_file_path
+
+	for child in node.get_children():
+		var child_level_path := _find_level_path(child)
+		if not child_level_path.is_empty():
+			return child_level_path
+
+	return \"\"
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(166, 150.5)
+
 [node name="exit_room" type="Node2D" unique_id=1598401650]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2084069692]
@@ -631,6 +677,7 @@ position = Vector2(-56, -16)
 rotation = 1.5707964
 
 [node name="Exterior" type="TileMap" parent="StaticBody2D" unique_id=471846046]
+z_index = 1
 position = Vector2(-576, 576)
 tile_set = SubResource("TileSet_8xlwj")
 format = 2
@@ -643,21 +690,37 @@ format = 2
 layer_0/tile_data = PackedInt32Array(-2162657, 655360, 2, -2097121, 655360, 3, -2162656, 720896, 2, -2097120, 720896, 3, -2293729, 655360, 2, -2228193, 655360, 3, -2293728, 720896, 2, -2228192, 720896, 3, -2424801, 655360, 2, -2359265, 655360, 3, -2424800, 720896, 2, -2359264, 720896, 3, -2555873, 655360, 2, -2490337, 655360, 3, -2555872, 720896, 2, -2490336, 720896, 3, -2686945, 655360, 2, -2621409, 655360, 3, -2686944, 720896, 2, -2621408, 720896, 3, -2818017, 655360, 2, -2752481, 655360, 3, -2818016, 720896, 2, -2752480, 720896, 3, -2031585, 655360, 2, -1966049, 655360, 3, -2031584, 720896, 2, -1966048, 720896, 3, -2031583, 655360, 2, -1966047, 655360, 3, -2031582, 720896, 2, -1966046, 720896, 3, -2031577, 655360, 2, -1966041, 655360, 3, -2031576, 720896, 2, -1966040, 720896, 3, -2162649, 655360, 2, -2097113, 655360, 3, -2162648, 720896, 2, -2097112, 720896, 3, -2293721, 655360, 2, -2228185, 655360, 3, -2293720, 720896, 2, -2228184, 720896, 3, -2424793, 655360, 2, -2359257, 655360, 3, -2424792, 720896, 2, -2359256, 720896, 3, -2555865, 655360, 2, -2490329, 655360, 3, -2555864, 720896, 2, -2490328, 720896, 3, -2686937, 655360, 2, -2621401, 655360, 3, -2686936, 720896, 2, -2621400, 720896, 3, -2818009, 655360, 2, -2752473, 655360, 3, -2818008, 720896, 2, -2752472, 720896, 3, -2818011, 655360, 2, -2752475, 655360, 3, -2818010, 720896, 2, -2752474, 720896, 3, -2686939, 655360, 2, -2621403, 655360, 3, -2686938, 720896, 2, -2621402, 720896, 3, -2555867, 655360, 2, -2490331, 655360, 3, -2555866, 720896, 2, -2490330, 720896, 3, -2424795, 655360, 2, -2359259, 655360, 3, -2424794, 720896, 2, -2359258, 720896, 3, -2293723, 655360, 2, -2228187, 655360, 3, -2293722, 720896, 2, -2228186, 720896, 3, -2162651, 655360, 2, -2097115, 655360, 3, -2162650, 720896, 2, -2097114, 720896, 3, -2031579, 655360, 2, -1966043, 655360, 3, -2031578, 720896, 2, -1966042, 720896, 3, -2031581, 655360, 2, -1966045, 655360, 3, -2031580, 720896, 2, -1966044, 720896, 3, -2162653, 655360, 2, -2097117, 655360, 3, -2162652, 720896, 2, -2097116, 720896, 3, -2293725, 655360, 2, -2228189, 655360, 3, -2293724, 720896, 2, -2228188, 720896, 3, -2424797, 655360, 2, -2359261, 655360, 3, -2424796, 720896, 2, -2359260, 720896, 3, -2555869, 655360, 2, -2490333, 655360, 3, -2555868, 720896, 2, -2490332, 720896, 3, -2686941, 655360, 2, -2621405, 655360, 3, -2686940, 720896, 2, -2621404, 720896, 3, -2818013, 655360, 2, -2752477, 655360, 3, -2818012, 720896, 2, -2752476, 720896, 3, -2162655, 655360, 2, -2097119, 655360, 3, -2162654, 720896, 2, -2097118, 720896, 3, -2293727, 655360, 2, -2228191, 655360, 3, -2293726, 720896, 2, -2228190, 720896, 3, -2424799, 655360, 2, -2359263, 655360, 3, -2424798, 720896, 2, -2359262, 720896, 3, -2555871, 655360, 2, -2490335, 655360, 3, -2555870, 720896, 2, -2490334, 720896, 3, -2686943, 655360, 2, -2621407, 655360, 3, -2686942, 720896, 2, -2621406, 720896, 3, -2818015, 655360, 2, -2752479, 655360, 3, -2818014, 720896, 2, -2752478, 720896, 3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=920103583]
+z_index = 1
 position = Vector2(-96, -15.999995)
 scale = Vector2(1.5474997, 1.912543)
 shape = SubResource("RectangleShape2D_xy8b3")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1301866045]
+z_index = 1
 position = Vector2(96, -16.000006)
 scale = Vector2(1.5474997, 1.912543)
 shape = SubResource("RectangleShape2D_xy8b3")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=506149742]
+z_index = 1
 position = Vector2(-8.583069e-06, -128)
 rotation = 1.5707964
 scale = Vector2(1.5474997, 1.912543)
 shape = SubResource("RectangleShape2D_e6fdl")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109863917]
+z_index = 1
 position = Vector2(160, -16)
 scale = Vector2(1.5474997, 1.912543)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1284488618]
+z_index = 1
+position = Vector2(-8, 0)
+script = SubResource("GDScript_tmb7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1738790363]
+z_index = 1
+position = Vector2(-29, -16)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

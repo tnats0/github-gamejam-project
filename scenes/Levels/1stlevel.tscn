@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://nf7vnx2ws7s1"]
 
-[ext_resource type="PackedScene" uid="uid://cj76ev5yfrg8a" path="res://scenes/Level_Parts/room.tscn" id="1_f3jgg"]
-[ext_resource type="PackedScene" uid="uid://baf65flxsp57q" path="res://scenes/Level_Parts/road.tscn" id="2_f3jgg"]
-[ext_resource type="PackedScene" uid="uid://ck8gifpjum7vx" path="res://scenes/player.tscn" id="4_0mo3a"]
-[ext_resource type="Script" uid="uid://d8pl0nh6msdo" path="res://scripts/world_boundary.gd" id="5_bbxwa"]
-[ext_resource type="AudioStream" uid="uid://c6ausja0t0kua" path="res://music/banger1.mp3" id="5_f3jgg"]
-[ext_resource type="PackedScene" uid="uid://gn7bacwlgs0m" path="res://scenes/Level_Parts/spawn_room.tscn" id="6_bbxwa"]
-[ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="6_mppax"]
+[ext_resource type="PackedScene" uid="uid://cj76ev5yfrg8a" path="res://scenes/Level_Parts/room.tscn" id="1_b08xa"]
+[ext_resource type="PackedScene" uid="uid://baf65flxsp57q" path="res://scenes/Level_Parts/road.tscn" id="2_p6q73"]
+[ext_resource type="PackedScene" uid="uid://ck8gifpjum7vx" path="res://scenes/player.tscn" id="3_qsggg"]
+[ext_resource type="AudioStream" uid="uid://c6ausja0t0kua" path="res://music/banger1.mp3" id="4_r2rw0"]
+[ext_resource type="PackedScene" uid="uid://gn7bacwlgs0m" path="res://scenes/Level_Parts/spawn_room.tscn" id="5_txr00"]
+[ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="6_tw47w"]
+[ext_resource type="PackedScene" uid="uid://ba87elvt383ev" path="res://scenes/Level_Parts/deathZone.tscn" id="7_b08xa"]
+[ext_resource type="PackedScene" uid="uid://c0u3jmdb5p5p" path="res://scenes/Level_Parts/exit_room.tscn" id="8_p6q73"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a4osa"]
-texture = ExtResource("6_mppax")
+texture = ExtResource("6_tw47w")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -317,47 +318,41 @@ texture = ExtResource("6_mppax")
 [sub_resource type="TileSet" id="TileSet_3k4dd"]
 sources/0 = SubResource("TileSetAtlasSource_a4osa")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
-
 [node name="1Stlevel" type="Node2D" unique_id=550880420]
 
-[node name="Box" parent="." unique_id=2139643607 instance=ExtResource("1_f3jgg")]
+[node name="Box" parent="." unique_id=2139643607 instance=ExtResource("1_b08xa")]
 
-[node name="Box2" parent="." unique_id=1924836073 instance=ExtResource("1_f3jgg")]
+[node name="Box2" parent="." unique_id=1924836073 instance=ExtResource("1_b08xa")]
 position = Vector2(576, 0)
 rotation = 1.5707964
 
-[node name="Box3" parent="." unique_id=22516066 instance=ExtResource("1_f3jgg")]
+[node name="Box3" parent="." unique_id=22516066 instance=ExtResource("1_b08xa")]
 position = Vector2(576, 576)
 rotation = -3.1415927
 
-[node name="Box4" parent="." unique_id=1071916292 instance=ExtResource("1_f3jgg")]
-position = Vector2(1152, 576)
-rotation = 0.0
-
-[node name="Road" parent="." unique_id=585420509 instance=ExtResource("2_f3jgg")]
+[node name="Road" parent="." unique_id=585420509 instance=ExtResource("2_p6q73")]
 position = Vector2(288, 0)
 
-[node name="Road4" parent="." unique_id=1141152021 instance=ExtResource("2_f3jgg")]
+[node name="Road4" parent="." unique_id=1141152021 instance=ExtResource("2_p6q73")]
 position = Vector2(-288, 0)
 
-[node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("4_0mo3a")]
+[node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("3_qsggg")]
 z_index = 1
 position = Vector2(0, 832)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=245082909]
-stream = ExtResource("5_f3jgg")
+stream = ExtResource("4_r2rw0")
 autoplay = true
 parameters/looping = true
 
-[node name="Road2" parent="." unique_id=1184244078 instance=ExtResource("2_f3jgg")]
+[node name="Road2" parent="." unique_id=1184244078 instance=ExtResource("2_p6q73")]
 position = Vector2(576, 288)
 rotation = 1.5707964
 
-[node name="Road3" parent="." unique_id=1226989182 instance=ExtResource("2_f3jgg")]
+[node name="Road3" parent="." unique_id=1226989182 instance=ExtResource("2_p6q73")]
 position = Vector2(864, 576)
 
-[node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("6_bbxwa")]
+[node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("5_txr00")]
 position = Vector2(-576, 0)
 tile_set = SubResource("TileSet_3k4dd")
 
@@ -365,11 +360,7 @@ tile_set = SubResource("TileSet_3k4dd")
 position = Vector2(560, 280)
 zoom = Vector2(0.75, 0.75)
 
-[node name="WorldBoundary" type="Area2D" parent="." unique_id=1090183196]
-script = ExtResource("5_bbxwa")
+[node name="WorldBoundary" parent="." unique_id=331952450 instance=ExtResource("7_b08xa")]
 
-[node name="worldboundarycollision" type="CollisionShape2D" parent="WorldBoundary" unique_id=2005925784]
-position = Vector2(0, 1104)
-shape = SubResource("WorldBoundaryShape2D_g4v7s")
-
-[connection signal="body_entered" from="WorldBoundary" to="WorldBoundary" method="_on_body_entered"]
+[node name="exit_room" parent="." unique_id=1598401650 instance=ExtResource("8_p6q73")]
+position = Vector2(1208, 592)

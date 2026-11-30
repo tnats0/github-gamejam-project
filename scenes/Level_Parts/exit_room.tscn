@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0u3jmdb5p5p"]
 
 [ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="1_tmb7y"]
+[ext_resource type="Script" uid="uid://b5erysco78jbc" path="res://scripts/change_level.gd" id="2_gv45b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xf5h4"]
 texture = ExtResource("1_tmb7y")
@@ -624,49 +625,6 @@ size = Vector2(20.593704, 133.85318)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6fdl"]
 size = Vector2(20.508896, 83.65825)
 
-[sub_resource type="GDScript" id="GDScript_tmb7y"]
-script/source = "extends \"res://scripts/level_manager.gd\"
-
-
-func _on_body_entered(_body: Node2D) -> void:
-	var current_scene := get_tree().current_scene
-	if current_scene == null:
-		push_error(\"Cannot advance levels because there is no current scene.\")
-		return
-
-	var current_level_path := _find_level_path(current_scene)
-	if current_level_path.is_empty():
-		push_error(\"Could not find the current level in the levels list.\")
-		return
-
-	var current_level_index := levels.find(current_level_path)
-	if current_level_index < 0:
-		push_error(\"Current level is not in the levels list: %s\" % current_level_path)
-		return
-
-	var next_level_index := current_level_index + 1
-	if next_level_index >= levels.size():
-		push_warning(\"There is no level after %s.\" % current_level_path)
-		return
-
-	var next_level_path := levels[next_level_index]
-	var error := get_tree().change_scene_to_file(next_level_path)
-	if error != OK:
-		push_error(\"Could not load next level '%s' (error %d).\" % [next_level_path, error])
-
-
-func _find_level_path(node: Node) -> String:
-	if levels.has(node.scene_file_path):
-		return node.scene_file_path
-
-	for child in node.get_children():
-		var child_level_path := _find_level_path(child)
-		if not child_level_path.is_empty():
-			return child_level_path
-
-	return \"\"
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(166, 150.5)
 
@@ -716,7 +674,7 @@ scale = Vector2(1.5474997, 1.912543)
 [node name="Area2D" type="Area2D" parent="." unique_id=1284488618]
 z_index = 1
 position = Vector2(-8, 0)
-script = SubResource("GDScript_tmb7y")
+script = ExtResource("2_gv45b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1738790363]
 z_index = 1

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c4osh231okk1s"]
 
 [ext_resource type="PackedScene" uid="uid://cj76ev5yfrg8a" path="res://scenes/Level_Parts/room.tscn" id="1_7uprm"]
-[ext_resource type="PackedScene" uid="uid://rto31yorun11" path="res://scenes/Level_Parts/sticky_surface.tscn" id="2_qaw7n"]
 [ext_resource type="PackedScene" uid="uid://baf65flxsp57q" path="res://scenes/Level_Parts/road.tscn" id="3_65d82"]
 [ext_resource type="PackedScene" uid="uid://bloy6kupwrtok" path="res://scenes/Level_Parts/road2.tscn" id="4_qaw7n"]
 [ext_resource type="PackedScene" uid="uid://c0u3jmdb5p5p" path="res://scenes/Level_Parts/exit_room.tscn" id="5_65d82"]
@@ -11,54 +10,55 @@
 
 [node name="3Rdlevel" type="Node2D" unique_id=1631479309]
 
-[node name="Box" parent="." unique_id=2139643607 instance=ExtResource("1_7uprm")]
-position = Vector2(-8, -48)
+[node name="Box4" parent="." unique_id=1258612008 instance=ExtResource("1_7uprm")]
+position = Vector2(480, -32)
 
-[node name="StickySurface" parent="Box" unique_id=1162967672 instance=ExtResource("2_qaw7n")]
-position = Vector2(-16.000004, 80)
-scale = Vector2(3.4953043, 0.73109657)
-
-[node name="StickySurface" parent="." unique_id=1894471268 instance=ExtResource("2_qaw7n")]
-z_index = 1
-position = Vector2(48, -368)
-rotation = 1.5707964
-scale = Vector2(5.3373485, 0.6064563)
-
-[node name="StickySurface2" parent="." unique_id=1194251455 instance=ExtResource("2_qaw7n")]
-z_index = 1
-position = Vector2(48, -240)
-rotation = 1.5707964
-scale = Vector2(5.064572, 0.84809244)
-
-[node name="Road" parent="." unique_id=585420509 instance=ExtResource("3_65d82")]
-position = Vector2(280, -48)
-
-[node name="Road3" parent="." unique_id=1152143866 instance=ExtResource("4_qaw7n")]
-position = Vector2(-8, -336)
+[node name="Box2" parent="." unique_id=1922985406 instance=ExtResource("1_7uprm")]
+z_index = 3
+position = Vector2(480, -608)
 
 [node name="Box3" parent="." unique_id=1967065015 instance=ExtResource("1_7uprm")]
-position = Vector2(-8, -624)
+z_index = 3
+position = Vector2(-96, -608)
+
+[node name="Box" parent="." unique_id=2139643607 instance=ExtResource("1_7uprm")]
+z_index = 3
+position = Vector2(-96, -32)
+
+[node name="Road" parent="." unique_id=585420509 instance=ExtResource("3_65d82")]
+position = Vector2(-384, -32)
+
+[node name="Road3" parent="." unique_id=1152143866 instance=ExtResource("4_qaw7n")]
+position = Vector2(-96, -320)
 
 [node name="Road2" parent="." unique_id=1995924579 instance=ExtResource("3_65d82")]
-position = Vector2(-296, -624)
+position = Vector2(-736, -32)
 
 [node name="exit_room" parent="." unique_id=1598401650 instance=ExtResource("5_65d82")]
-position = Vector2(-640, -640)
-rotation = 3.1415927
+position = Vector2(1112, -16)
 
 [node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("6_ndv8h")]
-z_index = 1
-position = Vector2(344, -24)
+z_index = 4
+position = Vector2(-1000, -32)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1945898819]
 position = Vector2(0, -216)
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.45, 0.45)
 
 [node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("7_6aels")]
-position = Vector2(568, -48)
+position = Vector2(-1024, -32)
 
-[node name="Background" type="Sprite2D" parent="SpawnRoom" unique_id=372342335]
+[node name="Background" type="Sprite2D" parent="." unique_id=372342335]
 z_index = -1
-position = Vector2(-552, -256)
-scale = Vector2(4.486111, 4.5)
+position = Vector2(16, -304)
+scale = Vector2(5.582901, 6.0403647)
 texture = ExtResource("8_nnxlr")
+
+[node name="Road4" parent="." unique_id=2131505731 instance=ExtResource("3_65d82")]
+position = Vector2(192, -608)
+
+[node name="Road5" parent="." unique_id=269451982 instance=ExtResource("4_qaw7n")]
+position = Vector2(480, -320)
+
+[node name="Road6" parent="." unique_id=1578563786 instance=ExtResource("3_65d82")]
+position = Vector2(768, -32)

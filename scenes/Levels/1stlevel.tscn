@@ -322,20 +322,21 @@ sources/0 = SubResource("TileSetAtlasSource_a4osa")
 [node name="1Stlevel" type="Node2D" unique_id=550880420]
 
 [node name="Box" parent="." unique_id=2139643607 instance=ExtResource("1_b08xa")]
+position = Vector2(-40, 0)
 
 [node name="Box2" parent="." unique_id=1924836073 instance=ExtResource("1_b08xa")]
-position = Vector2(576, 0)
+position = Vector2(536, 0)
 rotation = 1.5707964
 
 [node name="Box3" parent="." unique_id=22516066 instance=ExtResource("1_b08xa")]
-position = Vector2(576, 576)
+position = Vector2(536, 576)
 rotation = -3.1415927
 
 [node name="Road" parent="." unique_id=585420509 instance=ExtResource("2_p6q73")]
-position = Vector2(288, 0)
+position = Vector2(248, 0)
 
 [node name="Road4" parent="." unique_id=1141152021 instance=ExtResource("2_p6q73")]
-position = Vector2(-288, 0)
+position = Vector2(-328, 0)
 
 [node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("3_qsggg")]
 z_index = 1
@@ -347,14 +348,14 @@ autoplay = true
 parameters/looping = true
 
 [node name="Road2" parent="." unique_id=1184244078 instance=ExtResource("2_p6q73")]
-position = Vector2(576, 288)
+position = Vector2(536, 288)
 rotation = 1.5707964
 
 [node name="Road3" parent="." unique_id=1226989182 instance=ExtResource("2_p6q73")]
-position = Vector2(864, 576)
+position = Vector2(824, 576)
 
 [node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("5_txr00")]
-position = Vector2(-576, 0)
+position = Vector2(-968, 0)
 tile_set = SubResource("TileSet_3k4dd")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=39871279]
@@ -364,10 +365,13 @@ zoom = Vector2(0.5, 0.5)
 [node name="WorldBoundary" parent="." unique_id=331952450 instance=ExtResource("7_b08xa")]
 
 [node name="exit_room" parent="." unique_id=1598401650 instance=ExtResource("8_p6q73")]
-position = Vector2(1208, 592)
+position = Vector2(1168, 592)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1938272624]
 z_index = -1
 position = Vector2(232.00003, 128)
 scale = Vector2(4.7222223, 4.8796296)
 texture = ExtResource("9_qsggg")
+
+[node name="Road5" parent="." unique_id=449320432 instance=ExtResource("2_p6q73")]
+position = Vector2(-680, 0)

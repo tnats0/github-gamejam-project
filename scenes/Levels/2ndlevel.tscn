@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://3vopfmr3up2g" path="res://scenes/Level_Parts/static_room.tscn" id="7_yr20w"]
 [ext_resource type="Script" uid="uid://ie8vyn3imh60" path="res://scripts/door_anim.gd" id="8_1et72"]
 [ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="9_mcghj"]
-[ext_resource type="PackedScene" path="res://scenes/Level_Parts/event_button.tscn" id="10_fy2yr"]
+[ext_resource type="PackedScene" uid="uid://d1afrhycrl0qs" path="res://scenes/Level_Parts/event_button.tscn" id="10_fy2yr"]
 [ext_resource type="PackedScene" uid="uid://ba87elvt383ev" path="res://scenes/Level_Parts/deathZone.tscn" id="11_2ht6y"]
 [ext_resource type="Texture2D" uid="uid://c4w6aaxqx34ka" path="res://2 Background/Background.png" id="12_04q66"]
 
@@ -375,7 +375,7 @@ rotation = 1.5707964
 
 [node name="CharacterBody2D" parent="." unique_id=116594617 instance=ExtResource("2_2ht6y")]
 z_index = 1
-position = Vector2(24, 16)
+position = Vector2(496, -512)
 
 [node name="SpawnRoom" parent="." unique_id=1160099324 instance=ExtResource("3_04q66")]
 position = Vector2(0, 0)
@@ -419,7 +419,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 libraries/ = SubResource("AnimationLibrary_e6fdl")
 
 [node name="EventButton" parent="." unique_id=1276349813 instance=ExtResource("10_fy2yr")]
-position = Vector2(440, -536)
+position = Vector2(439.99997, -520)
 rotation = 1.5684644
 scale = Vector2(0.5083788, 0.3477658)
 

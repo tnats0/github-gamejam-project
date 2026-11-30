@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gn7bacwlgs0m"]
 
 [ext_resource type="Texture2D" uid="uid://n5o3np0hpgu" path="res://1 Tiles/industrial_tile_set.png" id="1_8w3vf"]
+[ext_resource type="Script" uid="uid://bfjukbet5wdf1" path="res://scenes/Level_Parts/spawnpoint.gd" id="2_spawnpoint"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mppax"]
 texture = ExtResource("1_8w3vf")
@@ -651,6 +652,7 @@ layer_0/tile_data = PackedInt32Array(-262149, 655360, 2, -196613, 131072, 0, -26
 
 [node name="Spawnpoint" type="Node2D" parent="StaticBody2D" unique_id=773064138]
 position = Vector2(0, -248)
+script = ExtResource("2_spawnpoint")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1133263381]
 z_as_relative = false
